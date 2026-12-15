@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>İyi ki doğdun Samet Dayı</title>
+<meta name="claude:search" content="Samet Dayı için hazırlanmış interaktif doğum günü sürprizi. Kısa sorulara cevap verilir, ardından pastadaki mumlar üflenir ve bir doğum günü mektubu açılır. Sıcak krem ve turuncu tonlarda, müzik kutusu melodisi ve konfetiyle, telefon ve bilgisayarda çalışır.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<style>
+:root{--bg:#f6efe4;--bg2:#efd9c0;--card:#fffaf2;--ink:#2b2118;--muted:#7a6a5a;--accent:#c2410c;--accent2:#e8a33d;--line:rgba(43,33,24,.12);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17120e;--bg2:#2a1a12;--card:#221a14;--ink:#f3e8da;--muted:#b6a593;--accent:#f59e6b;--accent2:#e8a33d;--line:rgba(243,232,218,.14);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17120e;--bg2:#2a1a12;--card:#221a14;--ink:#f3e8da;--muted:#b6a593;--accent:#f59e6b;--accent2:#e8a33d;--line:rgba(243,232,218,.14);color-scheme:dark}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{min-height:100%}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:radial-gradient(120% 80% at 50% 0%,var(--bg2),var(--bg) 70%) fixed,var(--bg);padding:env(safe-area-inset-top,0px) 16px env(safe-area-inset-bottom,0px);overflow-x:hidden}
+.screen{min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:56px 0 32px;animation:in .7s cubic-bezier(.2,.8,.2,1)}
+.screen[hidden]{display:none}
+@keyframes in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.card{width:100%;max-width:460px;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:34px 26px;text-align:center;box-shadow:0 30px 60px -30px rgba(80,40,10,.35)}
+.eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:600}
+h1,h2{font-family:'Fraunces',Georgia,serif;line-height:1.12}
+h1{font-size:clamp(38px,11vw,56px);font-weight:800;margin:14px 0 12px}
+h1 em{font-style:normal;color:var(--accent)}
+h2{font-size:clamp(24px,6.5vw,30px);font-weight:600;min-height:3.4em;display:flex;align-items:center;justify-content:center;margin:10px 0}
+p.lead{color:var(--muted);line-height:1.6;margin-bottom:26px}
+.big{font-size:54px;line-height:1;margin-bottom:6px}
+.btn{font:600 16px 'Inter',sans-serif;border:0;border-radius:16px;padding:15px 26px;cursor:pointer;transition:transform .15s,box-shadow .2s;touch-action:manipulation}
+.btn:active{transform:scale(.96)}
+.primary{background:var(--accent);color:#fff;box-shadow:0 10px 24px -10px var(--accent)}
+.primary:hover{transform:translateY(-2px)}
+.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.bar{height:6px;border-radius:9px;background:var(--line);overflow:hidden;margin-bottom:18px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .5s}
+.row{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.answers{display:flex;flex-direction:column;gap:12px;align-items:center;min-height:130px;margin-top:8px;position:relative}
+.answers .btn{width:100%;max-width:300px}
+#no{transition:transform .28s cubic-bezier(.34,1.56,.64,1)}
+#quip{height:22px;font-size:14px;color:var(--accent);font-weight:600;margin-top:6px;opacity:0;transition:opacity .2s}
+#music{position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);right:14px;z-index:20;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:18px;cursor:pointer}
+.cake-wrap{width:100%;max-width:520px;text-align:center}
+.cake{width:min(300px,78vw);margin:0 auto;display:block;overflow:visible}
+.flame{transform-origin:center bottom;animation:fl .5s infinite alternate ease-in-out;transition:opacity .4s,transform .4s}
+.flame:nth-of-type(2){animation-delay:.15s}.flame:nth-of-type(3){animation-delay:.3s}
+.out .flame{opacity:0;transform:scale(.2) translateY(6px);animation:none}
+@keyframes fl{from{transform:scale(1,1) rotate(-3deg)}to{transform:scale(.9,1.12) rotate(3deg)}}
+.letter{margin-top:26px;background:var(--card);border:1px solid var(--line);border-radius:6px 24px 24px 24px;padding:30px 24px;text-align:left;box-shadow:0 30px 60px -30px rgba(80,40,10,.4);opacity:0;transform:translateY(24px);transition:all 1s cubic-bezier(.2,.8,.2,1)}
+.letter.show{opacity:1;transform:none}
+.letter h3{font-family:'Caveat',cursive;font-size:34px;color:var(--accent);margin-bottom:10px}
+.letter p{line-height:1.75;margin-bottom:14px;font-size:16.5px}
+.letter .sign{font-family:'Caveat',cursive;font-size:28px;color:var(--accent);margin:6px 0 0}
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.hint{color:var(--muted);font-size:14px;margin-top:14px}
+.heartbox{position:relative;width:min(360px,86vw);aspect-ratio:1;margin:0 auto}
+.heartbox canvas{width:100%;height:100%;display:block}
+.htext{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:4%;pointer-events:none;opacity:0;transform:scale(.94);transition:all 1.2s cubic-bezier(.2,.8,.2,1)}
+.htext.on{opacity:1;transform:none}
+.htext h1{font-size:clamp(28px,8.5vw,40px);margin:8px 0 0;text-align:center}
+#after{opacity:0;transform:translateY(16px);transition:all 1s cubic-bezier(.2,.8,.2,1)}
+#after.on{opacity:1;transform:none}
+@media (min-width:768px){.card{padding:46px 44px}.letter{padding:40px 44px}.letter p{font-size:18px}}
+</style>
+</head>
+<body>
+<button id="music" aria-label="Müziği aç veya kapat">♪</button>
+
+<section class="screen" id="s1">
+  <div class="card">
+    <div class="big">🎁</div>
+    <div class="eyebrow">Sadece senin için</div>
+    <h1>Samet <em>Dayı</em></h1>
+    <p class="lead">Küçük bir sürprizim var. Birkaç soruya cevap ver, sonrasında pastanı getireceğim.</p>
+    <button class="btn primary" id="start">Hadi başlayalım</button>
+  </div>
+</section>
+
+<section class="screen" id="s2" hidden>
+  <div class="card">
+    <div class="bar"><i id="prog"></i></div>
+    <div class="row"><span id="count"></span><span>Samet Dayı özel</span></div>
+    <div class="big" id="emo" style="margin-top:22px"></div>
+    <h2 id="q"></h2>
+    <div class="answers">
+      <button class="btn primary" id="yes"></button>
+      <button class="btn ghost" id="no"></button>
+    </div>
+    <div id="quip"></div>
+  </div>
+</section>
+
+<section class="screen" id="s3" hidden style="align-items:flex-start">
+  <div class="cake-wrap">
+    <div class="heartbox"><canvas id="hc"></canvas><div class="htext" id="htext"><div class="eyebrow">İyi ki doğdun</div><h1>Samet <em>Dayı</em></h1></div></div>
+    
+    <div id="after"><svg class="cake" id="cake" viewBox="0 0 300 260" aria-label="Doğum günü pastası">
+      <ellipse cx="150" cy="240" rx="135" ry="14" fill="rgba(0,0,0,.18)"/>
+      <rect x="40" y="160" width="220" height="74" rx="14" fill="#8a4a2b"/>
+      <rect x="62" y="108" width="176" height="62" rx="14" fill="#b86a3d"/>
+      <path d="M62 128c14 16 24 0 38 12s26-14 40 0 26-14 40 0 24-10 38 4V122a14 14 0 0 0-14-14H76a14 14 0 0 0-14 14z" fill="#fff3e2"/>
+      <path d="M40 180c14 16 28 0 44 12s30-14 46 0 30-14 46 0 30-12 44 2v-26a14 14 0 0 0-14-14H54a14 14 0 0 0-14 14z" fill="#fff3e2"/>
+      <g fill="#e8a33d"><rect x="100" y="70" width="10" height="40" rx="3"/><rect x="145" y="64" width="10" height="46" rx="3"/><rect x="190" y="70" width="10" height="40" rx="3"/></g>
+      <g id="flames"><path class="flame" d="M105 66c-9-10-5-20 0-28 5 8 9 18 0 28z" fill="#ffb703"/><path class="flame" d="M150 60c-9-10-5-20 0-28 5 8 9 18 0 28z" fill="#ffb703"/><path class="flame" d="M195 66c-9-10-5-20 0-28 5 8 9 18 0 28z" fill="#ffb703"/></g>
+    </svg>
+    <div id="blowbox"><p class="hint">Bir dilek tut, sonra mumlara dokun.</p>
+      <div class="actions"><button class="btn primary" id="blow">Mumları üfle</button></div></div>
+    </div><article class="letter" id="letter">
+      <h3>Canım dayıma,</h3>
+      <p>Geçen yaz birlikte geçirdiğimiz günler, o mangal başı sohbetleri, kahkahalar… Hepsi hâlâ aklımda. Her zaman arkamızda duran, girdiği ortama neşe getiren bir dayım olduğu için çok şanslıyım.</p>
+      <p>Önümüzdeki yazlarda bundan da güzel anılar biriktireceğimize hiç şüphem yok. Yeni yaşında sağlık, huzur ve bol gülümseme hiç eksik olmasın.</p>
+      <p>İyi ki doğdun, iyi ki benim dayımsın. Nice sağlıklı ve mutlu yaşlara.</p>
+      <div class="sign">Seni çok seven yeğenin</div>
+      <div class="actions"><button class="btn ghost" id="again">Tekrar üfle</button><button class="btn ghost" id="conf">Konfeti</button></div>
+    </article>
+  </div>
+</section>
+
+<script>
+const $=id=>document.getElementById(id);
+const Q=[
+ {e:"☀️",t:"Geçen yaz efsane geçmedi mi?",y:"Efsaneydi",n:"Hayır",trap:1},
+ {e:"🍖",t:"O mangalların ve sohbetlerin tadı hâlâ damağında mı?",y:"Hem de nasıl",n:"Değil",trap:1},
+ {e:"🌊",t:"Önümüzdeki yaz daha güzel anılar biriktirecek miyiz?",y:"Söz olsun",n:"Bilemem",trap:1},
+ {e:"👑",t:"Dünyanın en kral dayısı kim?",y:"Samet Dayı",n:"Başkası olamaz",trap:0},
+ {e:"🎂",t:"Mumları üflemeye hazır mısın?",y:"Hazırım",n:"Biraz bekleyelim",trap:1}
+];
+const quips=["Emin misin dayı?","Yanlış tuşa bastın galiba","Bir daha düşün bence","Yakala yakalayabilirsen","Elim kaydı de bari"];
+let qi=0,dodge=0;
+
+/* Müzik: Happy Birthday, dosyasız */
+const M=[[392,.75],[392,.25],[440,1],[392,1],[523.25,1],[493.88,2],[392,.75],[392,.25],[440,1],[392,1],[587.33,1],[523.25,2],[392,.75],[392,.25],[783.99,1],[659.25,1],[523.25,1],[493.88,1],[440,1.5],[698.46,.75],[698.46,.25],[659.25,1],[523.25,1],[587.33,1],[523.25,2.5]];
+let ac=null,playing=false,tm=null;
+function note(i){
+  if(!playing)return;
+  ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+  if(ac.state==="suspended")ac.resume();
+  const [f,b]=M[i],d=b*.5,o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;
+  o.type="triangle";o.frequency.value=f;
+  g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.09,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+  o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+d);
+  const n=(i+1)%M.length;
+  tm=setTimeout(()=>note(n),d*1000+(n===0?1800:40));
+}
+function music(on){
+  playing=on;clearTimeout(tm);
+  $("music").style.opacity=on?1:.55;
+  if(on)note(0);
+}
+$("music").onclick=()=>music(!playing);
+
+/* Sorular */
+function load(){
+  const q=Q[qi];
+  $("prog").style.width=((qi+1)/Q.length*100)+"%";
+  $("count").textContent="Soru "+(qi+1)+" / "+Q.length;
+  $("emo").textContent=q.e;$("q").textContent=q.t;
+  $("yes").textContent=q.y;$("no").textContent=q.n;
+  $("no").style.transform="";$("quip").style.opacity=0;dodge=0;
+  $("no").className=q.trap?"btn ghost":"btn primary";
+}
+function run(){
+  const q=Q[qi];
+  if(!q.trap||dodge>=4){next();return}
+  const b=$("no"),w=Math.min(110,(innerWidth-b.offsetWidth)/2-24);
+  b.style.transform="translate("+((Math.random()*2-1)*Math.max(w,30))+"px,"+((Math.random()*2-1)*46)+"px)";
+  $("quip").textContent=quips[dodge%quips.length];$("quip").style.opacity=1;
+  dodge++;
+  if(dodge>=4){b.textContent="Tamam, evet 😄";b.className="btn primary";b.style.transform=""}
+}
+function next(){
+  confetti({particleCount:40,spread:60,origin:{y:.75},colors:["#c2410c","#e8a33d","#fff3e2"]});
+  if(++qi<Q.length)load();else finale();
+}
+$("yes").onclick=next;
+$("no").addEventListener("pointerdown",e=>{e.preventDefault();run()});
+$("no").addEventListener("mouseenter",()=>{if(Q[qi].trap&&dodge<4&&matchMedia("(hover:hover)").matches)run()});
+
+$("start").onclick=()=>{$("s1").hidden=true;$("s2").hidden=false;if(!playing)music(true);load()};
+
+/* Final */
+function finale(){$("s2").hidden=true;$("s3").hidden=false;scrollTo(0,0);heart()}
+let hraf=0;
+function heart(){
+  cancelAnimationFrame(hraf);
+  const c=$("hc"),dpr=devicePixelRatio||1,W=c.clientWidth,H=c.clientHeight,x=c.getContext("2d");
+  c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);
+  const acc=getComputedStyle(document.documentElement).getPropertyValue("--accent").trim()||"#c2410c";
+  const cols=[acc,"#e8a33d","#ff8fa3"],s=W/38,P=[];
+  for(let i=0;i<460;i++){
+    const t=Math.random()*Math.PI*2,k=i<280?1:Math.sqrt(Math.random())*.92;
+    const hx=16*Math.pow(Math.sin(t),3),hy=-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))+2.5;
+    P.push({tx:W/2+hx*s*k,ty:H/2+hy*s*k,sx:Math.random()*W,sy:Math.random()*H,d:Math.random()*.6,r:Math.random()*1.7+1,c:cols[i%3]});
+  }
+  $("htext").classList.remove("on");$("after").classList.remove("on");
+  const T0=performance.now();let a=0,b=0;
+  (function f(now){
+    const e=(now-T0)/1000;x.clearRect(0,0,W,H);
+    const beat=e>3?1+.03*Math.sin((e-3)*5):1;
+    for(const p of P){
+      let u=Math.min(1,Math.max(0,(e-p.d)/2.2));u=1-Math.pow(1-u,3);
+      const px=p.sx+(p.tx-p.sx)*u,py=p.sy+(p.ty-p.sy)*u;
+      x.globalAlpha=.25+.75*u;x.fillStyle=p.c;x.beginPath();
+      x.arc(W/2+(px-W/2)*beat,H/2+(py-H/2)*beat,p.r,0,7);x.fill();
+    }
+    if(e>2.4&&!a){a=1;$("htext").classList.add("on");confetti({particleCount:70,spread:80,origin:{y:.35},colors:cols})}
+    if(e>3.4&&!b){b=1;$("after").classList.add("on")}
+    hraf=requestAnimationFrame(f);
+  })(T0);
+}
+function show(){
+  $("cake").classList.add("out");
+  $("blowbox").style.display="none";
+  setTimeout(()=>{$("letter").classList.add("show");$("letter").scrollIntoView({behavior:"smooth",block:"center"});party()},500);
+}
+function party(){
+  const end=Date.now()+2200;
+  (function f(){
+    confetti({particleCount:5,angle:60,spread:55,origin:{x:0},colors:["#c2410c","#e8a33d","#fff3e2","#8a4a2b"]});
+    confetti({particleCount:5,angle:120,spread:55,origin:{x:1},colors:["#c2410c","#e8a33d","#fff3e2","#8a4a2b"]});
+    if(Date.now()<end)requestAnimationFrame(f);
+  })();
+}
+$("blow").onclick=show;
+$("cake").onclick=show;
+$("conf").onclick=party;
+$("again").onclick=()=>{
+  $("cake").classList.remove("out");$("blowbox").style.display="";
+  $("letter").classList.remove("show");scrollTo({top:0,behavior:"smooth"});
+};
+</script>
+</body>
+</html>
